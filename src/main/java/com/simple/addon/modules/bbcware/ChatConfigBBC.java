@@ -1,0 +1,49 @@
+package com.simple.addon.modules.bbcware;
+
+import com.simple.addon.Simple;
+import meteordevelopment.meteorclient.events.packets.PacketEvent;
+import meteordevelopment.meteorclient.settings.BoolSetting;
+import meteordevelopment.meteorclient.settings.EnumSetting;
+import meteordevelopment.meteorclient.settings.Setting;
+import meteordevelopment.meteorclient.settings.SettingGroup;
+import meteordevelopment.meteorclient.systems.modules.Module;
+import meteordevelopment.orbit.EventHandler;
+import net.minecraft.network.packet.s2c.play.GameMessageS2CPacket;
+import net.minecraft.text.Style;
+import net.minecraft.text.Text;
+import net.minecraft.util.Formatting;
+
+public class ChatConfigBBC extends Module {
+    public final SettingGroup sgGeneral = settings.getDefaultGroup();
+
+    public final Setting<Boolean> noMeteorPrefix = sgGeneral.add(new BoolSetting.Builder().name("no-meteor-prefix").description(".").defaultValue(true).build());
+    public final Setting<Boolean> chatFormatting = sgGeneral.add(new BoolSetting.Builder().name("chat-formatting").description("Changes style of messages.").defaultValue(false).build());
+    private final Setting<ChatFormatting> formattingMode = sgGeneral.add(new EnumSetting.Builder<ChatFormatting>().name("mode").description("The style of messages.").defaultValue(ChatFormatting.Bold).visible(chatFormatting::get).build());
+
+    public ChatConfigBBC() {
+        super(Simple.cat, "ChatConfigBBC", "The way to render chat messages.");
+    }
+
+    @EventHandler
+    public void chatFormatting(PacketEvent.Receive event) {
+        if (!(event.packet instanceof GameMessageS2CPacket) || !chatFormatting.get()) return;
+        Text message = ((GameMessageS2CPacket) event.packet).content();
+
+        mc.inGameHud.getChatHud().addMessage(Text.literal("").setStyle(Style.EMPTY.withFormatting(getFormatting(formattingMode.get()))).append(message));
+        event.cancel();
+    }
+
+    private Formatting getFormatting(ChatFormatting chatFormatting) {
+        return switch (chatFormatting) {
+            case Obfuscated -> Formatting.OBFUSCATED;
+            case Bold -> Formatting.BOLD;
+            case Strikethrough -> Formatting.STRIKETHROUGH;
+            case Underline -> Formatting.UNDERLINE;
+            case Italic -> Formatting.ITALIC;
+        };
+    }
+
+    public enum ChatFormatting {
+        Obfuscated, Bold, Strikethrough, Underline, Italic
+    }
+}
