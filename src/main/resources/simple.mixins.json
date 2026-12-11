@@ -1,0 +1,22 @@
+{
+  "required": true,
+  "package": "com.simple.addon.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "client": [],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "mixins": [
+    "notifs.MeshMixin",
+    "notifs.ModulesMixin",
+    "notifs.Renderer2DMixin",
+    "bananaplus.PlayerEntityMixin",
+    "bananaplus.AnvilBlockMixin",
+    "bananaplus.AutoRespawnMixin",
+    "bananaplus.FreecamMixin",
+    "bananaplus.SpeedMineMixin",
+    "bananaplus.ZoomMixin",
+    "numbyhack.BetterChatMixin",
+    "numbyhack.TotemParticleMixin"
+  ]
+}

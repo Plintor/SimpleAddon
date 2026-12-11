@@ -1,0 +1,53 @@
+- Banana BomberBP
+- Auto Trap+BP
+/ Auto Mount Bypass Dupe
+/ AutoFrame Dupe
+/ Cev BreakerBP
+/ Surround BreakBP
+. AutoXpI
+. Burrow ESPBP
+. Burrow MinerBP
+. Surround PlusI
+. Monke TotemBP
+. One Click EatBP
+. SurrounPlus+BP
+. Surround PlusI
+. Self Trap+
+. Strafe+BP
+. Self Anvil+BP
+. PenisESP
+. Auto SnowballBP
+. Auto City+BP
+. Anti Ghost BlockBP
+. Anti ClickBP
+. Anchor AuraI
+
+. TunnelESP3 = lagg
+. Spinner3
+. Surround3+
+. Nuker+3
+. Tick Shift
+. StepPlusV
+. Crystal3 AuraV1
+. Crystal3 AuraV2
+- Surround BreakBP
+. Beta Surround+BP
+. Burrow PlusI
+. Explosion Protector3
+. Firework Aura3
+. Funny Crossbowl
+. HoleFiller3+
+. Insta Auto City3
+. InstaBreak3
+. No TexturesV
+/ PistonAura
+. Self Trap+
+. Self Trap PlusI
+. StrafeI
+/ TwerkBP
+. TacticalLogI
+
+
+. TargetStrafeR
+
+. AutoCraftingTable
