@@ -1,0 +1,2 @@
+# SimpleAddon
+Meteor Addon
